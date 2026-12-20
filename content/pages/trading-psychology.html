@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Trading Psychology course by Usmania Academy." />
+    <title>Trading Psychology | Usmania Academy</title>
+    <link rel="stylesheet" href="style.css?v=122" />
+  </head>
+  <body class="crypto-page">
+    <nav class="crypto-navbar" aria-label="Trading Psychology navigation">
+      <a class="crypto-brand" href="index.html" aria-label="Usmania Academy home">
+        <img src="assets/usmania-academy-logo.png" alt="Usmania Academy" />
+        <span>Usmania<small>Academy</small></span>
+      </a>
+      <button class="crypto-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="crypto-nav-links" id="psychology-nav-links">
+        <a href="index.html">Home</a>
+        <a href="crypto.html">Crypto</a>
+        <a href="forex-trading.html">Forex Trading</a>
+        <a href="trading-psychology.html" aria-current="page">Trading Psychology</a>
+        <a href="crypto.html#boom-and-crash">Boom &amp; Crash</a>
+      </div>
+      <button class="crypto-search" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+      </button>
+    </nav>
+
+    <main>
+      <section class="forex-detail-hero" aria-labelledby="psychology-title">
+        <div class="forex-detail-overlay"></div>
+        <div class="forex-detail-heading">
+          <a class="forex-detail-back" href="crypto.html"><span aria-hidden="true">&larr;</span> Back to Crypto</a>
+          <p>Mindset Mastery</p>
+          <h1 id="psychology-title">Trading Psychology</h1>
+        </div>
+      </section>
+
+      <section class="forex-detail-content" aria-label="Trading Psychology course details">
+        <article class="forex-detail-overview">
+          <h2>Master the Trader’s Mindset</h2>
+          <p>True forex success requires more than understanding charts and indicators. Develop emotional control, discipline, and clarity for long-term trading performance.</p>
+        </article>
+
+        <article class="forex-detail-copy">
+          <p>We believe that mastering the art of forex trading requires more than understanding charts and indicators. True success lies in cultivating the trader’s mindset, which is why we place a strong emphasis on Trading Psychology.</p>
+          <p>In the fast-paced world of forex, emotional intelligence is a vital component of success. Trading Psychology at Usmania Academy is not just another course—it’s a transformative journey. Our seasoned experts guide you through managing emotions like fear and greed, empowering you to make rational, well-informed decisions even in the most volatile market conditions.</p>
+          <p>We explore the psychological factors that shape trading behavior, helping you develop a disciplined approach to the markets. From curbing impulsive actions to staying composed during fluctuations, our training equips you with the mental resilience necessary for long-term success.</p>
+          <p>At Usmania Forex Academy, we understand that a strong psychological foundation is the cornerstone of effective trading. Through our comprehensive educational resources and personalized guidance, we aim to elevate your trading mindset from novice to advanced mastery.</p>
+          <p>Join our community to delve into the world of Trading Psychology and unlock your potential to navigate the forex markets with confidence and clarity. Experience the Usmania Academy difference—where expertise meets the psychology of success in forex trading. Explore our free resources on Trading Psychology on our YouTube channel, <em>“Usmania Forex Academy,”</em> and embark on a journey of self-discovery and financial growth.</p>
+          <a class="forex-detail-cta" href="index.html#start-classes">Enroll Now <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="crypto-footer">
+      <div class="crypto-footer-grid">
+        <div class="crypto-footer-about">
+          <a class="crypto-footer-brand" href="index.html"><img src="assets/usmania-academy-logo.png" alt="Usmania Academy" /><span>Usmania<small>Academy</small></span></a>
+          <h2>Usmania Academy</h2>
+          <p>Learn practical forex trading skills, develop a disciplined mindset, and grow with free educational resources from Usmania Forex Academy.</p>
+        </div>
+        <div class="crypto-footer-contact">
+          <h2>Get In Touch</h2>
+          <ul>
+            <li><span aria-hidden="true">◎</span><a href="https://usmaniaacademy.com/">usmania04</a></li>
+            <li><span aria-hidden="true">☎</span><a href="tel:+17866254484">+1-786-625-4484</a></li>
+            <li><span aria-hidden="true">✉</span><a href="mailto:usmaniaquran@gmail.com">usmaniaquran@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="crypto-footer-bottom"><p>Copyright 2020 © Usmania Academy All Rights Reserved.</p></div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/923220000187" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with +92 322 0000187"><img class="whatsapp-float-icon" src="assets/whatsapp-icon.png" alt="" aria-hidden="true" /><span>Chat on WhatsApp</span></a>
+    <script>
+      const menuToggle = document.querySelector(".crypto-menu-toggle");
+      const navLinks = document.querySelector(".crypto-nav-links");
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    </script>
+  </body>
+</html>

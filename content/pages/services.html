@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore SAT, Math, and Quran with Tajweed tutoring at Usmania Academy." />
+    <title>Services | Usmania Academy</title>
+    <link rel="stylesheet" href="style.css?v=122" />
+  </head>
+  <body class="services-page">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Usmania Academy home">
+        <img src="assets/usmania-academy-logo.png" alt="Usmania Academy" />
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a class="has-menu" href="#quran">Quran Classes
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg>
+        </a>
+        <a class="has-menu" href="#courses">Our Courses
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg>
+        </a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="index.html#crypto">Crypto</a>
+        <a href="index.html#register">Register</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <button class="nav-search" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16" y1="16" x2="21" y2="21"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <main class="services-main">
+      <section class="services-intro" aria-labelledby="services-title">
+        <div class="services-copy">
+          <p class="services-eyebrow">Learn with confidence</p>
+          <h1 id="services-title">Usmania Academy Services</h1>
+          <p>
+            Usmania Academy is an internationally leading institute for
+            <a href="https://usmaniaquranacademy.com/" target="_blank" rel="noopener noreferrer">Learning Quran</a>,
+            SAT, and Math. We are committed to authentic teaching, quality
+            services, flexible plans, and an affordable fee structure.
+          </p>
+          <p>
+            Learners can take SAT and Math classes, as well as Quran classes
+            with Tajweed, guided by qualified and experienced male and female
+            tutors and scholars. Our teachers explain concepts in an easy-to-
+            understand way and create a welcoming environment where learners
+            can ask questions without hesitation.
+          </p>
+          <p>
+            Explore our
+            <a href="https://usmaniaacademy.com/" target="_blank" rel="noopener noreferrer">online tutoring academy</a>
+            and find a learning plan that supports your goals.
+          </p>
+          <a class="services-cta" href="index.html#courses">Explore Courses <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <img
+          class="services-illustration"
+          src="assets/services-illustration.svg"
+          alt="Online tutor teaching beside an open book and digital learning screen"
+        />
+      </section>
+
+      <section class="service-cards" id="courses" aria-label="Our tutoring services">
+        <article class="service-card">
+          <span class="service-number" aria-hidden="true">01</span>
+          <h2>SAT Tutoring</h2>
+          <p>Build skills and confidence with focused SAT lessons and supportive instruction.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number" aria-hidden="true">02</span>
+          <h2>Math Tutoring</h2>
+          <p>Make challenging math concepts easier with clear explanations and guided practice.</p>
+        </article>
+        <article class="service-card" id="quran">
+          <span class="service-number" aria-hidden="true">03</span>
+          <h2>Quran with Tajweed</h2>
+          <p>Learn Quran recitation with Tajweed from qualified male and female tutors.</p>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    </script>
+    <a class="whatsapp-float" href="https://wa.me/923220000187" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with +92 322 0000187"><img class="whatsapp-float-icon" src="assets/whatsapp-icon.png" alt="" aria-hidden="true" /><span>Chat on WhatsApp</span></a>
+  </body>
+</html>
