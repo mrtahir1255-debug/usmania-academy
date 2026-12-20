@@ -3,6 +3,10 @@ import SanityStudio from "@/components/sanity-studio";
 
 export const dynamic = "force-static";
 
+export function generateStaticParams() {
+  return [{ tool: [] }];
+}
+
 export const metadata: Metadata = {
   title: "Usmania Academy Studio",
   robots: "noindex",

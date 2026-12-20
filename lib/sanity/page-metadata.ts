@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getPageMetadata } from "@/lib/site-pages";
-import { sanityFetch } from "@/lib/sanity/live";
+import { sanityClient } from "@/lib/sanity/client";
 import { pageMetadataQuery } from "@/lib/sanity/queries";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -9,12 +9,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export async function getSanityPageMetadata(slug: string): Promise<Metadata> {
   const fallback = getPageMetadata(slug);
-  const { data } = await sanityFetch({
-    query: pageMetadataQuery,
-    params: { slug },
-    perspective: "published",
-    stega: false,
-  });
+  const data = await sanityClient
+    .withConfig({ perspective: "published", stega: false })
+    .fetch(pageMetadataQuery, { slug });
 
   if (!isRecord(data)) {
     return fallback;

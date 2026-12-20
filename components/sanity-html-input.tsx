@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import DOMPurify from "isomorphic-dompurify";
-import { PatchEvent, set, useClient, useFormValue, type StringInputProps } from "sanity";
+import { PatchEvent, set, useClient, type StringInputProps } from "sanity";
 
 const API_VERSION = "2026-02-01";
 
@@ -12,8 +12,6 @@ function cleanHtml(html: string) {
 
 export default function SanityHtmlInput({ onChange, value }: StringInputProps) {
   const client = useClient({ apiVersion: API_VERSION });
-  const slugValue = useFormValue(["slug"]);
-  const slug = typeof slugValue === "string" ? slugValue : "";
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cardImageInputRef = useRef<HTMLInputElement>(null);
@@ -23,7 +21,6 @@ export default function SanityHtmlInput({ onChange, value }: StringInputProps) {
   const selectedImageRef = useRef<HTMLImageElement | null>(null);
   const valueRef = useRef(value ?? "");
   const onChangeRef = useRef(onChange);
-  const [loadingOriginal, setLoadingOriginal] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [addingCard, setAddingCard] = useState(false);
   const [showAddCardForm, setShowAddCardForm] = useState(false);
@@ -48,48 +45,6 @@ export default function SanityHtmlInput({ onChange, value }: StringInputProps) {
 
     onChangeRef.current(PatchEvent.from(set(body.innerHTML)));
   }, []);
-
-  const loadOriginal = useCallback(async () => {
-    if (!slug) {
-      setError("Choose a page before loading its current design.");
-      return;
-    }
-
-    setLoadingOriginal(true);
-    setError("");
-
-    try {
-      const response = await fetch(`/api/site-page-source/${encodeURIComponent(slug)}`, {
-        cache: "no-store",
-      });
-      if (!response.ok) {
-        throw new Error("Could not load this page's current design.");
-      }
-
-      const result: unknown = await response.json();
-      if (
-        typeof result !== "object"
-        || result === null
-        || !("markup" in result)
-        || typeof result.markup !== "string"
-      ) {
-        throw new Error("The page source response was invalid.");
-      }
-
-      const html = cleanHtml(result.markup);
-      const body = iframeRef.current?.contentDocument?.body;
-      if (!body) {
-        throw new Error("The visual editor is not ready yet. Try again.");
-      }
-
-      body.innerHTML = html;
-      onChangeRef.current(PatchEvent.from(set(html)));
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Could not load page content.");
-    } finally {
-      setLoadingOriginal(false);
-    }
-  }, [slug]);
 
   const onFrameLoad = useCallback(() => {
     const doc = iframeRef.current?.contentDocument;
@@ -414,9 +369,6 @@ export default function SanityHtmlInput({ onChange, value }: StringInputProps) {
           onClick={openAddCardForm}
         >
           Add image card
-        </button>
-        <button type="button" disabled={loadingOriginal || !slug} onClick={loadOriginal}>
-          {loadingOriginal ? "Loading..." : "Load current design"}
         </button>
         {hasSelectedImage ? (
           <>

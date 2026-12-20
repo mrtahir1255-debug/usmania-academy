@@ -1,10 +1,9 @@
 import parse from "html-react-parser";
-import DOMPurify from "isomorphic-dompurify";
 import { notFound } from "next/navigation";
 import PageScripts from "@/components/page-scripts";
 import { getPageContent } from "@/lib/site-pages";
 import SanityDashboardContent from "@/components/sanity-dashboard-content";
-import { sanityFetch } from "@/lib/sanity/live";
+import { sanityClient } from "@/lib/sanity/client";
 import {
   announcementsQuery,
   coursesQuery,
@@ -110,28 +109,21 @@ export default async function LegacyPage({ slug }: { slug: string }) {
 
   const [announcementResult, courseResult, teacherResult, pageResult] =
     await Promise.all([
-      sanityFetch({ query: announcementsQuery, perspective: "published" }),
-      sanityFetch({ query: coursesQuery, perspective: "published" }),
-      sanityFetch({ query: teachersQuery, perspective: "published" }),
-      sanityFetch({
-        query: pageQuery,
-        params: { slug },
-        perspective: "published",
-      }),
+      sanityClient.withConfig({ perspective: "published" }).fetch(announcementsQuery),
+      sanityClient.withConfig({ perspective: "published" }).fetch(coursesQuery),
+      sanityClient.withConfig({ perspective: "published" }).fetch(teachersQuery),
+      sanityClient.withConfig({ perspective: "published" }).fetch(pageQuery, { slug }),
     ]);
-  const cmsPage = normalizePage(pageResult.data);
-  const pageMarkup =
-    cmsPage && typeof cmsPage.bodyHtml === "string"
-      ? DOMPurify.sanitize(cmsPage.bodyHtml)
-      : page.markup;
+  const cmsPage = normalizePage(pageResult);
+  const pageMarkup = page.markup;
 
   return (
     <>
       {parse(pageMarkup)}
       <SanityDashboardContent
-        announcements={normalizeAnnouncements(announcementResult.data)}
-        courses={normalizeCourses(courseResult.data)}
-        teachers={normalizeTeachers(teacherResult.data)}
+        announcements={normalizeAnnouncements(announcementResult)}
+        courses={normalizeCourses(courseResult)}
+        teachers={normalizeTeachers(teacherResult)}
         page={cmsPage}
       />
       <PageScripts scripts={page.scripts} />
