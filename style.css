@@ -851,13 +851,16 @@ main.blackbull-showcase {
 }
 
 .crypto-brand span {
-  line-height: 0.8;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .crypto-brand small {
-  display: block;
-  margin-left: 23px;
-  margin-top: 8px;
+  display: inline;
+  margin: 0;
   color: #efc84f;
   font-family: Arial, sans-serif;
   font-size: 13px;
@@ -870,6 +873,19 @@ main.blackbull-showcase {
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 1.7vw, 24px);
+}
+
+.crypto-nav-links > a[href*="trading-psychology"] {
+  order: 4;
+}
+
+.crypto-nav-links > a[href*="boom-and-crash"],
+.crypto-nav-links > a[href*="boom-crash"] {
+  order: 5;
+}
+
+.crypto-nav-links > .crypto-nav-dropdown {
+  order: 5;
 }
 
 .crypto-nav-links > a,
@@ -2377,9 +2393,9 @@ body.crypto-page [id] {
 }
 
 .trading-platform-card > img {
-  width: calc(100% - 16px);
+  width: 100%;
   height: 194px;
-  margin: 8px 8px 0;
+  margin: 0;
   display: block;
   padding: 14px;
   border-radius: 22px;
@@ -4931,27 +4947,46 @@ main {
 
 @media (max-width: 1129px) {
   .crypto-navbar {
+    position: sticky;
+    top: 10px;
     min-height: 82px;
     margin-bottom: -82px;
-    grid-template-columns: 1fr 44px;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+    align-items: center;
+    gap: 8px;
     padding: 10px 14px;
   }
 
   .crypto-brand img {
-    width: 58px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
   }
 
   .crypto-brand {
-    font-size: 18px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .crypto-brand span {
+    gap: 4px;
   }
 
   .crypto-brand small {
-    font-size: 10px;
+    font-size: 7px;
+    letter-spacing: 0.12em;
   }
 
   .crypto-search {
-    display: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .crypto-menu-toggle {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .crypto-menu-toggle {
@@ -4972,16 +5007,18 @@ main {
 
   .crypto-nav-links {
     position: absolute;
-    top: 82px;
-    left: 14px;
-    right: 14px;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 8px;
+    border: 1px solid #edf0f4;
     border-radius: 14px;
     background: #ffffff;
+    box-shadow: 0 16px 36px rgba(7, 20, 45, 0.16);
   }
 
   .blackbull-page .crypto-nav-links {
@@ -5008,6 +5045,72 @@ main {
   .crypto-nav-menu {
     position: static;
     min-width: 0;
+    width: 100%;
+  }
+
+  .crypto-nav-dropdown.open .crypto-nav-menu,
+  .crypto-nav-dropdown.open:hover .crypto-nav-menu {
+    display: grid;
+  }
+}
+
+@media (max-width: 760px) {
+  .crypto-navbar {
+    width: calc(100% - 24px);
+    min-height: 72px;
+    margin: 12px auto 0;
+    margin-bottom: 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+  }
+
+  .crypto-brand {
+    min-width: 0;
+  }
+
+  .crypto-brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .crypto-brand span {
+    max-width: none;
+  }
+
+  .crypto-brand small {
+    margin-left: 0;
+  }
+
+  .crypto-search,
+  .crypto-menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .crypto-search svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .crypto-nav-links {
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+
+  .crypto-nav-links > a,
+  .crypto-nav-dropdown > button {
+    min-height: 48px;
+  }
+
+  .crypto-nav-menu a {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -6814,5 +6917,619 @@ main {
   .academic-tutor-benefit-grid,
   .academic-tutor-form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile navigation and layout hardening */
+@media (max-width: 1129px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  .navbar,
+  .crypto-navbar {
+    max-width: calc(100vw - 28px);
+  }
+
+  .nav-links,
+  .crypto-nav-links {
+    max-height: calc(100vh - 118px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .crypto-nav-dropdown:hover .crypto-nav-menu {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu,
+  .nav-dropdown.open:hover .nav-dropdown-menu,
+  .crypto-nav-dropdown.open .crypto-nav-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .crypto-nav-dropdown:hover .crypto-nav-menu {
+    display: none;
+  }
+
+  .crypto-nav-dropdown.open .crypto-nav-menu,
+  .crypto-nav-dropdown.open:hover .crypto-nav-menu {
+    display: grid;
+  }
+
+  .nav-dropdown-menu {
+    max-height: 320px;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  main,
+  section,
+  article,
+  footer,
+  .navbar,
+  .crypto-navbar {
+    max-width: 100%;
+  }
+
+  .navbar {
+    min-height: 64px;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+
+  .nav-dropdown-toggle,
+  .nav-dropdown-menu a {
+    min-height: 48px;
+  }
+
+  .crypto-navbar {
+    position: relative;
+  }
+
+  .crypto-nav-links {
+    z-index: 999;
+  }
+
+  .crypto-nav-menu {
+    width: 100%;
+  }
+
+  .crypto-nav-dropdown.open .crypto-nav-menu {
+    display: grid;
+  }
+
+  .nav-search,
+  .crypto-search {
+    flex-shrink: 0;
+  }
+
+  .whatsapp-float {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* Full mobile layout hardening */
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  img,
+  video,
+  iframe,
+  canvas,
+  svg,
+  table {
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  iframe {
+    height: auto;
+  }
+
+  main,
+  section,
+  article,
+  aside,
+  footer,
+  header,
+  form,
+  [class*="-inner"],
+  [class*="-container"],
+  [class*="-content"] {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  a,
+  li,
+  label,
+  button {
+    overflow-wrap: anywhere;
+  }
+
+  [class*="-grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [class*="-inner"] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  [class*="-actions"],
+  [class*="-buttons"],
+  [class*="-links"] {
+    flex-wrap: wrap;
+  }
+
+  form,
+  fieldset,
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  .navbar {
+    width: calc(100% - 24px);
+    min-height: 64px;
+    margin: 12px auto;
+  }
+
+  .brand {
+    left: 4px;
+  }
+
+  .nav-search {
+    right: 48px;
+  }
+
+  .menu-toggle {
+    right: 4px;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+
+  .crypto-navbar {
+    width: calc(100% - 24px);
+    min-height: 72px;
+    margin: 12px auto 0;
+  }
+
+  .crypto-nav-links {
+    left: 0;
+    right: 0;
+  }
+
+  .crypto-hero,
+  .trading-anytime-hero,
+  .forex-detail-hero,
+  .boom-crash-hero {
+    width: 100%;
+  }
+
+  .course-dialog-content,
+  .search-modal-content {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+  }
+
+  .course-form input,
+  .course-form select,
+  .start-classes-form input,
+  .start-classes-form select,
+  .female-quran-start-form input,
+  .female-quran-start-form select,
+  .academic-tutor-start-form input,
+  .academic-tutor-start-form select {
+    width: 100%;
+  }
+
+  .footer-inner,
+  .crypto-footer-grid {
+    width: 100%;
+  }
+
+  .whatsapp-float {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .navbar {
+    width: calc(100% - 16px);
+  }
+
+  .brand,
+  .brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .crypto-navbar {
+    width: calc(100% - 16px);
+  }
+
+  .crypto-brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .crypto-brand {
+    min-width: 0;
+  }
+
+  .crypto-brand span {
+    font-size: 15px;
+  }
+
+  .crypto-brand small {
+    font-size: 9px;
+  }
+
+  .crypto-hero-content h1,
+  .trading-anytime-content h1,
+  .forex-detail-heading h1,
+  .boom-crash-heading h1,
+  .hero h1,
+  .guidance-copy h2,
+  .forex-welcome-copy h2 {
+    font-size: clamp(32px, 12vw, 48px);
+  }
+
+  .course-list,
+  .hero-trial,
+  .hero-message {
+    max-width: 100%;
+  }
+
+  .hero-cta,
+  .guidance-button,
+  .trial-button,
+  .crypto-hero-content a,
+  .trading-anytime-actions a,
+  [class*="-cta"] {
+    min-width: 0;
+  }
+
+  .footer-inner,
+  .crypto-footer {
+    overflow: hidden;
+  }
+
+  .whatsapp-float {
+    width: auto;
+  }
+
+  .whatsapp-label {
+    max-width: 180px;
+  }
+}
+
+.site-search-dialog {
+  width: min(620px, calc(100% - 32px));
+  max-height: min(680px, calc(100vh - 32px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #16305a;
+  box-shadow: 0 24px 80px rgba(7, 20, 45, 0.28);
+}
+
+.site-search-dialog::backdrop {
+  background: rgba(7, 20, 45, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+.site-search-dialog-inner {
+  max-height: min(680px, calc(100vh - 32px));
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  overflow: hidden;
+}
+
+.site-search-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.site-search-header label {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.site-search-close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f8;
+  color: #16305a;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-search-field {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #ccd6e5;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.site-search-field svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #65758d;
+  stroke-width: 1.8;
+}
+
+.site-search-field input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #16305a;
+  font-size: 16px;
+}
+
+.site-search-status {
+  margin: 14px 2px 8px;
+  color: #77859a;
+  font-size: 13px;
+}
+
+.site-search-results {
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.site-search-result {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #16305a;
+  text-decoration: none;
+}
+
+.site-search-result:hover,
+.site-search-result:focus-visible {
+  border-color: #dcae2d;
+  background: #fffdf7;
+}
+
+.site-search-result span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.site-search-result strong {
+  font-size: 15px;
+}
+
+.site-search-result small {
+  color: #6b7890;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.site-search-result b {
+  color: #dcae2d;
+  font-size: 20px;
+}
+
+.site-search-empty {
+  margin: 8px 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f7f8f2;
+  color: #65758d;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .site-search-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+  }
+
+  .site-search-dialog-inner {
+    max-height: calc(100vh - 24px);
+    padding: 16px;
+  }
+
+  .site-search-header label {
+    font-size: 18px;
+  }
+
+  .site-search-result {
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 760px) {
+  .course-list {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .course-list li {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .ticker-track {
+    width: max-content;
+    animation: academy-ticker-scroll 30s linear infinite;
+  }
+
+  .ticker-group:first-child,
+  .ticker-group:nth-child(2) {
+    width: max-content;
+    flex-wrap: nowrap;
+  }
+
+  .nav-links {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .nav-dropdown {
+    width: 100%;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    left: auto;
+    right: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+    transform: none !important;
+  }
+
+  .nav-dropdown-menu a {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .academy-ticker,
+  .ticker-window {
+    direction: ltr;
+  }
+
+  .academy-ticker {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0 0 16px;
+    margin-left: -50vw;
+    margin-right: 0;
+    border-radius: 0;
+    transform: none;
+  }
+
+  .ticker-window {
+    justify-content: flex-start;
+  }
+
+  .ticker-track {
+    margin-left: 0;
+    margin-right: auto;
+    justify-content: flex-start;
+    animation-name: academy-ticker-mobile-scroll;
+  }
+
+  .ticker-group {
+    justify-content: flex-start;
+  }
+}
+
+@keyframes academy-ticker-mobile-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 440px) {
+  .course-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-list li {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .ticker-window {
+    padding: 10px 0;
+  }
+
+  .ticker-group:first-child {
+    gap: 8px;
+    padding: 0 10px;
   }
 }
